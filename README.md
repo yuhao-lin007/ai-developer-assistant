@@ -25,3 +25,6 @@ Ask programming questions or run a multi-step code review.
 ## Limitations
 - History is keyed to a random browser ID, not real authentication.
 - No rate limiting yet.
+
+## Live demo
+https://ai-developer-assistant.yuhao4399.workers.dev/
