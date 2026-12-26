@@ -10,6 +10,7 @@ Ask programming questions or run a multi-step code review.
 | LLM | Llama 3.3 70B on Workers AI |
 | Coordination | Workflows: analyze, find issues, fix, save |
 | Memory | D1 (last 10 messages replayed, full history browsable) |
+| Abuse protection | Cloudflare rate limiting: 10 AI requests per IP per minute |
 
 ## Setup
     npm install
@@ -24,7 +25,7 @@ Ask programming questions or run a multi-step code review.
 
 ## Limitations
 - History is keyed to a random browser ID, not real authentication.
-- No rate limiting yet.
+- Rate limiting is approximate and applies per client IP.
 
 ## Live demo
 https://ai-developer-assistant.yuhao4399.workers.dev/

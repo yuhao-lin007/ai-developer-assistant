@@ -1,4 +1,4 @@
-export interface Env { AI: Ai; DB: D1Database; REVIEW: Workflow; }
+export interface Env { AI: Ai; DB: D1Database; REVIEW: Workflow; CHAT_LIMITER: RateLimit; }
 export type Msg = { role: "system" | "user" | "assistant"; content: string };
 
 export async function ask(env: Env, messages: Msg[]): Promise<string> {
@@ -9,7 +9,11 @@ export async function ask(env: Env, messages: Msg[]): Promise<string> {
   return res.response;
 }
 
-export async function save(env: Env, session: string, owner: string, role: Msg["role"], content: string) {
-  await env.DB.prepare("INSERT INTO messages (session_id, owner_id, role, content) VALUES (?, ?, ?, ?)")
-    .bind(session, owner, role, content).run();
+export async function saveReply(env: Env, session: string, owner: string, prompt: string, reply: string) {
+  await env.DB.batch([
+    env.DB.prepare("INSERT INTO messages (session_id, owner_id, role, content) VALUES (?, ?, 'user', ?)")
+      .bind(session, owner, prompt),
+    env.DB.prepare("INSERT INTO messages (session_id, owner_id, role, content) VALUES (?, ?, 'assistant', ?)")
+      .bind(session, owner, reply),
+  ]);
 }

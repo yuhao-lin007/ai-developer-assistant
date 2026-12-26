@@ -8,8 +8,17 @@ nav button { display: block; width: 100%; text-align: left; margin-bottom: 6px; 
 main { display: flex; flex-direction: column; gap: 10px; padding: 16px; min-width: 0; min-height: 0; }
 h1 { font-size: 1.2rem; margin: 0; }
 .log { flex: 1; overflow-y: auto; }
-pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.6 ui-monospace, monospace; padding: 12px; margin: 0 0 10px; }
-pre.user { background: var(--panel); border-left: 3px solid var(--accent); }
+.message { overflow-wrap: anywhere; padding: 0 12px; margin: 0 0 10px; }
+.message.user { background: var(--panel); border-left: 3px solid var(--accent); }
+.message p { margin: 8px 0; }
+.message h1, .message h2, .message h3 { margin: 12px 0 6px; }
+.message :not(.code-block) > pre, .message blockquote { white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.6 ui-monospace, monospace; padding: 12px; margin: 0 0 10px; background: var(--panel); border-radius: 4px; }
+.message :not(pre) > code { font: 0.9em ui-monospace, monospace; background: var(--panel); padding: 2px 4px; border-radius: 3px; }
+.code-block { margin: 12px 0; border-radius: 6px; overflow: hidden; background: var(--panel); }
+.code-toolbar { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px; font-size: 0.8rem; }
+.code-toolbar button { padding: 2px 8px; font-size: 0.8rem; }
+.code-block pre { overflow-x: auto; margin: 0; padding: 12px; }
+.code-block code { font: 14px/1.6 ui-monospace, monospace; }
 button, textarea { font: inherit; color: inherit; background: transparent; border: 1px solid var(--accent); border-radius: 4px; padding: 8px 12px; }
 button { cursor: pointer; margin-right: 8px; }
 button[aria-current="true"] { background: var(--bg); font-weight: 600; }
