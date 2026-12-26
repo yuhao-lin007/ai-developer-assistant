@@ -1,0 +1,17 @@
+:root { color-scheme: light dark; --bg: #f5f7fa; --fg: #14213d; --panel: #e6ebf3; --accent: #2350c4; }
+@media (prefers-color-scheme: dark) { :root { --bg: #101828; --fg: #e8edf6; --panel: #1c2740; --accent: #8fb0ff; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-serif; }
+.app { display: grid; grid-template-columns: 220px 1fr; height: 100dvh; }
+nav { background: var(--panel); padding: 12px; overflow-y: auto; }
+nav button { display: block; width: 100%; text-align: left; margin-bottom: 6px; }
+main { display: flex; flex-direction: column; gap: 10px; padding: 16px; min-width: 0; min-height: 0; }
+h1 { font-size: 1.2rem; margin: 0; }
+.log { flex: 1; overflow-y: auto; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.6 ui-monospace, monospace; padding: 12px; margin: 0 0 10px; }
+pre.user { background: var(--panel); border-left: 3px solid var(--accent); }
+button, textarea { font: inherit; color: inherit; background: transparent; border: 1px solid var(--accent); border-radius: 4px; padding: 8px 12px; }
+button { cursor: pointer; margin-right: 8px; }
+button[aria-current="true"] { background: var(--bg); font-weight: 600; }
+button:disabled { opacity: .5; }
+@media (max-width: 640px) { .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } nav { max-height: 25dvh; } }

@@ -1,0 +1,13 @@
+{
+  "name": "ai-developer-assistant",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "dist" },
+  "ai": { "binding": "AI" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "ai-dev-db", "database_id": "947ff547-bdb0-415e-85df-b7144ccd8a84" }
+  ],
+  "workflows": [
+    { "name": "code-review", "binding": "REVIEW", "class_name": "CodeReview" }
+  ]
+}
